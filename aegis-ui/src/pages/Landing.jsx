@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Shield, Satellite, Activity, ArrowRight, Map, Database, Layers, Eye } from 'lucide-react'
 import { motion } from 'motion/react'
+import FloatingLines from '../components/FloatingLines'
 
 export default function Landing() {
   return (
@@ -27,10 +28,23 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* Hero */}
+      {/* Hero with FloatingLines background */}
       <section style={{
-        maxWidth: 900, margin: '0 auto', padding: '80px 40px 60px', textAlign: 'center',
+        maxWidth: 900, margin: '0 auto', padding: '80px 40px 60px', textAlign: 'center', position: 'relative',
       }}>
+        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
+          <FloatingLines
+            enabledWaves={['middle', 'bottom']}
+            lineCount={[8, 12]}
+            lineDistance={[6, 4]}
+            animationSpeed={0.6}
+            interactive={false}
+            parallax={false}
+            bendStrength={0}
+            linesGradient={['#1a365d', '#2a4a7f', '#4a7ab5']}
+            mixBlendMode="soft-light"
+          />
+        </div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -49,18 +63,21 @@ export default function Landing() {
           <h1 style={{
             fontSize: '3.5rem', fontWeight: 700, lineHeight: 1.1,
             letterSpacing: '-0.03em', marginBottom: 16,
+            color: '#ffffff', textShadow: '0 2px 8px rgba(0,0,0,0.6)',
           }}>
             AEGIS
           </h1>
           <h2 style={{
-            fontSize: '1.75rem', fontWeight: 400, color: 'var(--text-secondary)',
+            fontSize: '1.75rem', fontWeight: 400, color: '#c8ccd8',
             lineHeight: 1.3, marginBottom: 12,
+            textShadow: '0 1px 6px rgba(0,0,0,0.5)',
           }}>
             Rapid Disaster Intelligence
           </h2>
           <p style={{
-            fontSize: '1.125rem', color: 'var(--text-muted)', maxWidth: 580,
+            fontSize: '1.125rem', color: '#c8ccd8', maxWidth: 580,
             margin: '0 auto 40px', lineHeight: 1.6,
+            textShadow: '0 1px 6px rgba(0,0,0,0.5)',
           }}>
             From satellite data to actionable disaster intelligence.
             Real-time analysis, explainable AI, and operational decision support.
@@ -74,106 +91,6 @@ export default function Landing() {
             <Link to="/login" className="btn btn-secondary btn-lg">
               View Demo
             </Link>
-          </div>
-        </motion.div>
-      </section>
-
-      {/* Demo Preview */}
-      <section style={{
-        maxWidth: 1100, margin: '0 auto', padding: '0 40px 60px',
-      }}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          style={{
-            background: 'var(--bg-secondary)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: 'var(--radius-lg)',
-            overflow: 'hidden',
-          }}
-        >
-          {/* Toolbar mockup */}
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: 8,
-            padding: '10px 16px', borderBottom: '1px solid var(--border-subtle)',
-            background: 'var(--bg-tertiary)',
-          }}>
-            <div style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--severity-critical)', opacity: 0.7 }} />
-            <div style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--severity-moderate)', opacity: 0.7 }} />
-            <div style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--status-ok)', opacity: 0.7 }} />
-            <span style={{ marginLeft: 12, fontSize: '0.75rem', color: 'var(--text-muted)' }}>aegis.gov/disaster/analysis</span>
-          </div>
-
-          {/* Dashboard mockup */}
-          <div style={{ display: 'grid', gridTemplateColumns: '280px 1fr', minHeight: 400 }}>
-            {/* Sidebar */}
-            <div style={{
-              borderRight: '1px solid var(--border-subtle)', padding: 16,
-              background: 'var(--bg-tertiary)',
-            }}>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 12, fontWeight: 600 }}>
-                Priority Zones
-              </div>
-              {[
-                { name: 'River Overflow Zone', severity: 'CRITICAL', pop: '12,450' },
-                { name: 'Coastal Surge Area', severity: 'HIGH', pop: '8,200' },
-                { name: 'Urban Drainage Basin', severity: 'MODERATE', pop: '5,100' },
-                { name: 'Agricultural Lowlands', severity: 'HIGH', pop: '3,800' },
-              ].map((z, i) => (
-                <div key={i} style={{
-                  padding: '10px 12px', borderRadius: 'var(--radius-md)',
-                  background: i === 0 ? 'var(--severity-critical-bg)' : 'transparent',
-                  borderLeft: i === 0 ? '2px solid var(--severity-critical)' : '2px solid transparent',
-                  marginBottom: 4,
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-                    <span className={`severity-badge severity-${z.severity}`} style={{ fontSize: '0.625rem', padding: '1px 5px' }}>
-                      {z.severity}
-                    </span>
-                  </div>
-                  <div style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--text-primary)' }}>{z.name}</div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{z.pop} people exposed</div>
-                </div>
-              ))}
-            </div>
-
-            {/* Map area */}
-            <div style={{ position: 'relative', background: '#0c0e14' }}>
-              {/* Map grid pattern */}
-              <div style={{
-                position: 'absolute', inset: 0, opacity: 0.08,
-                backgroundImage: `
-                  linear-gradient(var(--accent) 1px, transparent 1px),
-                  linear-gradient(90deg, var(--accent) 1px, transparent 1px)
-                `,
-                backgroundSize: '40px 40px',
-              }} />
-              {/* Zone circles */}
-              {[
-                { x: '45%', y: '40%', size: 80, color: 'var(--severity-critical)' },
-                { x: '55%', y: '35%', size: 55, color: 'var(--severity-high)' },
-                { x: '40%', y: '55%', size: 45, color: 'var(--severity-moderate)' },
-                { x: '60%', y: '50%', size: 35, color: 'var(--severity-high)' },
-                { x: '35%', y: '35%', size: 30, color: 'var(--severity-low)' },
-              ].map((z, i) => (
-                <div key={i} style={{
-                  position: 'absolute', left: z.x, top: z.y,
-                  width: z.size, height: z.size, borderRadius: '50%',
-                  border: `2px solid ${z.color}`,
-                  background: `${z.color}22`,
-                  transform: 'translate(-50%, -50%)',
-                }} />
-              ))}
-              {/* Center marker */}
-              <div style={{
-                position: 'absolute', left: '48%', top: '42%',
-                transform: 'translate(-50%, -50%)',
-                width: 10, height: 10, borderRadius: '50%',
-                background: '#fff', border: '2px solid var(--accent)',
-                boxShadow: '0 0 12px rgba(74, 122, 203, 0.5)',
-              }} />
-            </div>
           </div>
         </motion.div>
       </section>

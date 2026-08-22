@@ -2,8 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import { useAuth } from './contexts/AuthContext'
 import Navbar from './components/Navbar'
 import Landing from './pages/Landing'
-import Login from './pages/Login'
-import Register from './pages/Register'
+import Auth from './pages/Auth'
 import Dashboard from './pages/Dashboard'
 import Analysis from './pages/Analysis'
 import Settings from './pages/Settings'
@@ -34,8 +33,8 @@ export default function App() {
       {user && <Navbar />}
       <Routes>
         <Route path="/" element={user ? <Navigate to="/dashboard" replace /> : <Landing />} />
-        <Route path="/login" element={user ? <Navigate to="/dashboard" replace /> : <Login />} />
-        <Route path="/register" element={user ? <Navigate to="/dashboard" replace /> : <Register />} />
+        <Route path="/login" element={user ? <Navigate to="/dashboard" replace /> : <Auth key="login" initialView="login" />} />
+        <Route path="/register" element={user ? <Navigate to="/dashboard" replace /> : <Auth key="register" initialView="register" />} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         <Route path="/analysis/:eventId" element={<ProtectedRoute><Analysis /></ProtectedRoute>} />
         <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
