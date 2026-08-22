@@ -1,0 +1,49 @@
+# AEGIS Secret Scanning Configuration
+# Run: gitleaks detect --config=.gitleaks.toml --source=.
+
+title = "AEGIS Secret Scan"
+
+[extend]
+# Use the default gitleaks ruleset as a base
+# No need to redefine built-in patterns
+
+[allowlist]
+  description = "Global allowlist"
+  paths = [
+    '''aegis-ui/node_modules''',
+    '''aegis-ui/dist''',
+    '''aegis-backend/__pycache__''',
+    '''\.env\.example$''',
+    '''package-lock\.json$''',
+    '''\.gitleaks\.toml$''',
+    '''README\.md$''',
+  ]
+
+  # Allow placeholder/example values
+  regexes = [
+    '''CHANGE_ME''',
+    '''your_.*_here''',
+    '''placeholder''',
+    '''example\.com''',
+    '''test@test\.com''',
+    '''xxx''',
+  ]
+
+# Custom rules for AEGIS-specific patterns
+[[rules]]
+  id = "aegis-session-secret"
+  description = "Hardcoded session secret"
+  regex = '''(?i)(session_secret|secret_key)\s*[=:]\s*['"]?(?![\$\{<])(?!CHANGE_ME)(?!aegis-demo-secret)[a-zA-Z0-9+/=_\-]{16,}['"]?'''
+  tags = ["secret", "session"]
+
+[[rules]]
+  id = "aegis-database-url"
+  description = "Database connection string with credentials"
+  regex = '''(?i)(DATABASE_URL|DB_URL)\s*[=:]\s*['"]?(?![\$\{<])(?!aegis\.db)(?!sqlite)[a-zA-Z0-9+/=_\-:@]{10,}['"]?'''
+  tags = ["secret", "database"]
+
+[[rules]]
+  id = "aegis-api-key"
+  description = "API key assignment (not placeholder)"
+  regex = '''(?i)(api_key|apikey|api_secret|client_secret)\s*[=:]\s*['"]?(?![\$\{<])(?!your_)[a-zA-Z0-9+/=_\-]{20,}['"]?'''
+  tags = ["secret", "api-key"]
